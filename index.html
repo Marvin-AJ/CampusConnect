@@ -1,102 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CampusConnect | Campus Event Hub</title>
-<link rel="stylesheet" href="style (1).css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#141020" />
+  <title>CampusConnect — Discover. Connect. Experience.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<nav>
-  <h2 class="logo">✦ CampusConnect</h2>
-  <div class="nav-links">
-    <a href="#events">Explore</a>
-    <a href="#my-registrations">My Registrations</a>
-    <a href="#manage">Manage Events</a>
-    <a href="#about">About</a>
-  </div>
-</nav>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-<section class="hero">
-  <div>
-    <p class="eyebrow">✧ YOUR CAMPUS • ONE UNIVERSE</p>
-    <h1>Explore a universe<br>of <span>campus events.</span></h1>
-    <p class="intro">Discover workshops, hackathons, sports and cultural events. Find your next experience and register in seconds.</p>
-    <a class="button" href="#events">Explore Events →</a>
-  </div>
-  <div class="hero-panel">
-    <p class="eyebrow">MISSION CONTROL</p>
-    <h2>Upcoming adventures 🚀</h2>
-    <p>Browse activities, save your seat and keep track of your registrations — all in one place.</p>
-    <div class="stats">
-      <div><strong id="eventCount">0</strong><small>Events</small></div>
-      <div><strong id="registrationCount">0</strong><small>My registrations</small></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="CampusConnect home">
+      <span class="brand-mark">C</span>
+      <span>CAMPUS<span class="brand-accent">CONNECT</span><i>.</i></span>
+    </a>
+    <nav class="desktop-nav" id="desktopNav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Discover</button>
+      <button class="nav-link" data-view="registrations">My registrations</button>
+      <button class="nav-link" data-view="admin">Organizer</button>
+    </nav>
+    <div class="header-actions">
+      <span class="live-pill"><span></span> CAMPUS LIVE</span>
+      <button class="avatar" id="profileBtn" title="Student profile">S</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE CAMPUS, REIMAGINED</div>
+          <h1>Make your next<br>moment <span class="gradient-text">unforgettable.</span></h1>
+          <p class="hero-sub">Discover the experiences, people and ideas shaping your campus. Your next favourite memory starts here.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="exploreBtn">Explore events <span>↗</span></button>
+            <button class="btn btn-ghost" data-view="registrations">My registrations <span>→</span></button>
+          </div>
+          <div class="hero-proof">
+            <div class="proof-avatars"><span>R</span><span>A</span><span>M</span><span>+</span></div>
+            <span><b id="heroEventCount">06</b> experiences to explore</span>
+            <span class="proof-separator">✦</span>
+            <span class="gold-text">Made for campus life</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Featured campus event">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-ticket">
+            <div class="ticket-top"><span class="ticket-tag">FEATURED EXPERIENCE</span><span class="ticket-star">✦</span></div>
+            <div class="ticket-art">
+              <div class="art-sun"></div>
+              <div class="art-ring"></div>
+              <div class="art-grid"></div>
+              <span class="art-word">BEYOND<br>LIMITS</span>
+            </div>
+            <div class="ticket-bottom">
+              <div><small>NEXT UP</small><strong>Ignite '26</strong><span>Innovation · Culture · Community</span></div>
+              <div class="ticket-date"><b>28</b><small>NOV</small></div>
+            </div>
+          </div>
+          <div class="float-chip chip-top"><span class="chip-icon">✧</span><div><b>Find your people</b><small>Discover your community</small></div></div>
+          <div class="float-chip chip-bottom"><span class="chip-icon blue">↗</span><div><b>Good things happen here</b><small>One campus. Endless stories.</small></div></div>
+          <div class="hero-index">01 <span>/</span> 04</div>
+        </div>
+      </section>
+
+      <section class="stats-strip">
+        <div><span class="stat-number" id="statEvents">06</span><span class="stat-label">Curated events</span></div>
+        <div><span class="stat-number" id="statUpcoming">06</span><span class="stat-label">Coming up</span></div>
+        <div><span class="stat-number" id="statRegistered">00</span><span class="stat-label">Your registrations</span></div>
+        <div class="stats-note"><span class="pulse-dot"></span> Your campus is full of possibilities.</div>
+      </section>
+
+      <section class="events-section" id="eventsSection">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> FIND YOUR NEXT THING</div>
+            <h2>Explore <span class="gradient-text">what's on.</span></h2>
+            <p class="section-sub">From big ideas to late-night performances — there's a place for you.</p>
+          </div>
+          <button class="text-link" id="clearFilters">Reset filters <span>↗</span></button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search events, clubs, experiences..." autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <div class="filter-row" id="categoryFilters">
+            <button class="filter-chip selected" data-category="All">All events</button>
+            <button class="filter-chip" data-category="Technology">Technology</button>
+            <button class="filter-chip" data-category="Cultural">Cultural</button>
+            <button class="filter-chip" data-category="Workshop">Workshop</button>
+            <button class="filter-chip" data-category="Sports">Sports</button>
+          </div>
+          <select id="sortSelect" class="sort-select" aria-label="Sort events">
+            <option value="soon">Soonest first</option>
+            <option value="popular">Most popular</option>
+            <option value="free">Free first</option>
+          </select>
+        </div>
+        <div class="event-grid" id="eventGrid"></div>
+      </section>
+
+      <section class="bottom-cta">
+        <div>
+          <span class="eyebrow gold-text">HAVE AN IDEA?</span>
+          <h2>Bring your next big thing<br>to <span class="gradient-text">campus.</span></h2>
+          <p>Have an event worth sharing? Create a space for people to show up.</p>
+        </div>
+        <button class="btn btn-gold" data-view="admin">Create an event <span>↗</span></button>
+      </section>
+    </section>
+
+    <section class="view page-view" id="registrationsView">
+      <div class="page-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CAMPUS JOURNEY</div>
+        <h1>Your <span class="gradient-text">registrations.</span></h1>
+        <p>Every experience you've signed up for, all in one place.</p>
+      </div>
+      <div class="dashboard-summary" id="registrationSummary"></div>
+      <div class="subheading-row"><h2>My event passes</h2><span class="muted" id="registrationCount">0 registrations</span></div>
+      <div class="registration-list" id="registrationList"></div>
+    </section>
+
+    <section class="view page-view" id="adminView">
+      <div class="page-heading">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ORGANIZER STUDIO</div>
+        <h1>Make it <span class="gradient-text">happen.</span></h1>
+        <p>Manage campus experiences and keep your community in the loop.</p>
+      </div>
+      <div class="panel" id="rolePanel" style="margin:24px 0">
+        <div class="panel-heading"><div><span class="eyebrow">ACCOUNT PERMISSIONS</span><h2 id="roleHeading">Sign in required</h2></div></div>
+        <p class="muted" id="roleDescription">Sign in to request organizer access.</p>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="requestAccessBtn" type="button">Request organizer access</button>
+          <button class="btn btn-ghost" id="roleSignInBtn" type="button">Sign in</button>
+          <button class="btn btn-ghost hidden" id="roleSignOutBtn" type="button">Sign out</button>
+        </div>
+      </div>
+      <div class="panel hidden" id="approvalPanel" style="margin:24px 0">
+        <div class="panel-heading"><div><span class="eyebrow">SUPER ADMIN</span><h2>Organizer approval requests</h2></div></div>
+        <div id="approvalList" class="manage-list"></div>
+      </div>
+      <div class="admin-layout" id="organizerTools">
+        <div class="admin-main">
+          <div class="panel">
+            <div class="panel-heading">
+              <div><span class="eyebrow">EVENT MANAGEMENT</span><h2 id="formTitle">Create an event</h2></div>
+              <span class="panel-icon">✦</span>
+            </div>
+            <form id="eventForm" class="event-form">
+              <input type="hidden" id="editEventId">
+              <label>Event name<input id="eventName" required maxlength="60" placeholder="e.g. Design Futures Summit"></label>
+              <div class="form-two">
+                <label>Category
+                  <select id="eventCategory" required>
+                    <option value="Technology">Technology</option>
+                    <option value="Cultural">Cultural</option>
+                    <option value="Workshop">Workshop</option>
+                    <option value="Sports">Sports</option>
+                  </select>
+                </label>
+                <label>Event date<input id="eventDate" type="date" required></label>
+              </div>
+              <div class="form-two">
+                <label>Start time<input id="eventTime" type="time" required></label>
+                <label>Venue<input id="eventVenue" required placeholder="e.g. Uni Auditorium"></label>
+              </div>
+              <div class="form-two">
+                <label>Entry fee (₹)<input id="eventPrice" type="number" min="0" max="100000" value="0" required></label>
+                <label>Available seats<input id="eventSeats" type="number" min="1" max="10000" value="100" required></label>
+              </div>
+              <label>Short description<textarea id="eventDescription" rows="3" maxlength="180" required placeholder="Tell students why they should be there..."></textarea></label>
+              <label>Accent style
+                <select id="eventAccent">
+                  <option value="violet">Electric violet</option>
+                  <option value="blue">Neon blue</option>
+                  <option value="gold">Champagne gold</option>
+                  <option value="pink">Aurora rose</option>
+                </select>
+              </label>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit" id="saveEventBtn">Publish event <span>↗</span></button>
+                <button class="btn btn-ghost hidden" type="button" id="cancelEditBtn">Cancel edit</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <aside class="admin-side">
+          <div class="panel mini-panel">
+            <span class="eyebrow">CAMPUS OVERVIEW</span>
+            <h3>At a glance.</h3>
+            <div class="admin-metric"><span>Total events</span><b id="adminEvents">0</b></div>
+            <div class="admin-metric"><span>Registrations</span><b id="adminRegistrations">0</b></div>
+            <div class="admin-metric"><span>Seats booked</span><b id="adminSeats">0</b></div>
+          </div>
+          <div class="panel mini-panel">
+            <span class="eyebrow">QUICK NOTE</span>
+            <p class="muted">Published events appear in Discover instantly. This prototype stores changes in this browser using local storage.</p>
+            <span class="gold-text small">✦ Built for campus creators.</span>
+          </div>
+        </aside>
+      </div>
+      <div class="subheading-row manage-heading"><h2>Manage events</h2><span class="muted">Edit or remove a listing</span></div>
+      <div class="manage-list" id="manageList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CAMPUS<span class="brand-accent">CONNECT</span><i>.</i></span></a>
+    <span>Discover. Connect. Experience.</span>
+    <span>© 2026 CampusConnect</span>
+  </footer>
+
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="modalEventTitle">
+    <div class="modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="modal-visual" id="modalVisual">
+        <span class="modal-category" id="modalCategory">TECHNOLOGY</span>
+        <span class="modal-visual-word">MAKE<br>IT COUNT.</span>
+      </div>
+      <div class="modal-content">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOU'RE INVITED</div>
+        <h2 id="modalEventTitle">Event title</h2>
+        <p id="modalDescription" class="muted"></p>
+        <div class="detail-grid" id="modalDetails"></div>
+        <div class="modal-bottom">
+          <div><small>ENTRY</small><strong id="modalPrice">FREE</strong></div>
+          <button class="btn btn-primary" id="registerBtn">Register now <span>↗</span></button>
+        </div>
+      </div>
     </div>
   </div>
-</section>
 
-<section id="events" class="section">
-  <p class="eyebrow">DISCOVER</p>
-  <h2>Explore Events</h2>
-  <p class="muted">Search by event name, description or category.</p>
-  <div class="search-bar">
-    <input id="search" type="search" placeholder="Search for events..." oninput="showEvents()">
-    <select id="category" onchange="showEvents()">
-      <option value="All">All Categories</option>
-      <option value="Technology">Technology</option>
-      <option value="Workshop">Workshop</option>
-      <option value="Cultural">Cultural</option>
-      <option value="Sports">Sports</option>
-    </select>
-    <button onclick="clearFilters()">Clear</button>
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+    <div class="modal form-modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="eyebrow"><span class="eyebrow-line"></span> SAVE YOUR SPOT</div>
+      <h2 id="registerTitle">Join the <span class="gradient-text">experience.</span></h2>
+      <p class="muted" id="registerEventName"></p>
+      <form id="registrationForm">
+        <label>Full name<input id="studentName" required minlength="2" maxlength="60" placeholder="Your full name"></label>
+        <label>University email<input id="studentEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Student / registration ID<input id="studentId" required minlength="3" maxlength="24" placeholder="Your student ID"></label>
+        <label>Phone number<input id="studentPhone" type="tel" required pattern="[0-9+() -]{10,16}" placeholder="10-digit mobile number"></label>
+        <label class="consent"><input type="checkbox" id="consent" required><span>I confirm that the details above are correct and agree to the event registration terms.</span></label>
+        <button class="btn btn-primary full-btn" type="submit">Confirm registration <span>↗</span></button>
+        <p class="form-footnote">Demo prototype · No payment or message will be sent.</p>
+      </form>
+    </div>
   </div>
-  <div id="eventGrid" class="cards"></div>
-  <p id="noEvents" class="muted" hidden>No events found. Try another search.</p>
-</section>
 
-<section id="my-registrations" class="section panel">
-  <p class="eyebrow">YOUR TICKETS</p>
-  <h2>My Registrations</h2>
-  <p class="muted">Registrations saved in this browser.</p>
-  <div id="registrationList"></div>
-</section>
-
-<section id="manage" class="section">
-  <p class="eyebrow">EVENT ORGANIZER</p>
-  <h2>Manage Events</h2>
-  <p class="muted">Add or update an event. This is a classroom demo: organizer controls are not password-protected.</p>
-  <form id="eventForm" onsubmit="saveEvent(event)">
-    <input type="hidden" id="editId">
-    <label>Event Name<input id="eventName" required maxlength="80" placeholder="e.g. Coding Challenge"></label>
-    <label>Category
-      <select id="eventCategory" required>
-        <option>Technology</option><option>Workshop</option><option>Cultural</option><option>Sports</option>
-      </select>
-    </label>
-    <label>Date<input id="eventDate" type="date" required></label>
-    <label>Time<input id="eventTime" type="time" required></label>
-    <label>Location<input id="eventLocation" required maxlength="80" placeholder="e.g. Main Auditorium"></label>
-    <label>Seats<input id="eventSeats" type="number" min="1" max="10000" required placeholder="e.g. 50"></label>
-    <label class="full">Description<textarea id="eventDescription" rows="3" required maxlength="250" placeholder="What is the event about?"></textarea></label>
-    <div class="form-actions"><button type="submit" id="saveButton">Add Event</button><button type="button" class="secondary" onclick="resetEventForm()">Reset</button></div>
-  </form>
-</section>
-
-<footer id="about"><h3>✦ CampusConnect</h3><p>Campus Event Discovery & Registration Hub • Student Project</p><p>Built with HTML, CSS and JavaScript.</p></footer>
-
-<div id="modal" class="modal" hidden>
-  <div class="modal-box">
-    <button class="close" onclick="closeModal()" aria-label="Close">×</button>
-    <h2 id="modalTitle">Register</h2>
-    <p class="muted">Enter your details to reserve your seat in this browser.</p>
-    <form onsubmit="confirmRegistration(event)">
-      <label>Full Name<input id="studentName" required maxlength="70" placeholder="Your name"></label>
-      <label>Email<input id="studentEmail" type="email" required placeholder="you@example.com"></label>
-      <label>Registration Number<input id="studentNumber" required maxlength="30" placeholder="Your registration number"></label>
-      <div class="form-actions"><button type="submit">Confirm Registration</button><button type="button" class="secondary" onclick="closeModal()">Cancel</button></div>
-    </form>
+  <div class="modal-backdrop" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal receipt-modal">
+      <button class="modal-close" data-close-modal aria-label="Close">×</button>
+      <div class="receipt-success">✓</div>
+      <div class="eyebrow centered">YOU'RE ON THE LIST</div>
+      <h2 id="receiptTitle">It's official.</h2>
+      <p class="muted centered">Your spot has been saved. Here's your registration summary.</p>
+      <div class="receipt-card" id="receiptContent"></div>
+      <div class="receipt-actions">
+        <button class="btn btn-primary" id="downloadReceipt">Download receipt <span>↓</span></button>
+        <button class="btn btn-ghost" data-close-modal>Done</button>
+      </div>
+    </div>
   </div>
-</div>
-<script src="script.js"></script>
+
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true">
+    <div class="modal form-modal">
+      <button class="modal-close" data-close-modal>×</button>
+      <div class="eyebrow">CAMPUSCONNECT ACCOUNT</div>
+      <h2>Welcome back.</h2>
+      <p class="muted">Sign in or create your student account.</p>
+      <form id="authForm">
+        <label>Email<input id="authEmail" type="email" required autocomplete="email"></label>
+        <label>Password<input id="authPassword" type="password" required minlength="8" autocomplete="current-password"></label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Sign in</button>
+          <button class="btn btn-ghost" type="button" id="signupBtn">Create account</button>
+        </div>
+      </form>
+      <p class="form-footnote">Your account is private. Never share your password.</p>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="organizerRequestModal" role="dialog" aria-modal="true">
+    <div class="modal form-modal">
+      <button class="modal-close" data-close-modal>×</button>
+      <div class="eyebrow">ORGANIZER ACCESS</div>
+      <h2>Request <span class="gradient-text">approval.</span></h2>
+      <form id="organizerRequestForm">
+        <label>Full name<input id="requestName" required maxlength="80"></label>
+        <label>Student ID<input id="requestStudentId" required maxlength="40"></label>
+        <label>Club / society / department<input id="requestOrganization" required maxlength="100"></label>
+        <label>Reason for requesting access<textarea id="requestReason" rows="3" maxlength="500" required></textarea></label>
+        <button class="btn btn-primary full-btn" type="submit">Submit request</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
